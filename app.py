@@ -25,6 +25,27 @@ st.markdown("""
     background-color: #F5F7F5;
 }
 
+/* FONT PLUS JAKARTA SANS */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* Kartu hasil prediksi */
+.result-card,
+.result-card * {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+/* Judul hasil dan distribusi probabilitas */
+.stApp h2,
+.stApp h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+/* Kartu informasi dan probabilitas */
+div[data-testid="stMetric"],
+div[data-testid="stMetric"] * {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
 .block-container {
     padding-top: 2rem;
     padding-bottom: 3rem;
