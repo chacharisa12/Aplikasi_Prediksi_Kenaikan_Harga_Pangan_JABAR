@@ -313,33 +313,69 @@ if st.button("🔍 Generate Prediksi", type="primary"):
         use_container_width=True
     )
 
+    
     # ==============================
     # INTERPRETASI
     # ==============================
-    st.subheader("💡 Interpretasi Hasil")
+    st.markdown("""
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-    st.info(
-        f"Berdasarkan hasil klasifikasi model, "
-        f"komoditas **{komoditas}** pada pasar "
-        f"**{pasar}** tanggal **{t:%d-%m-%Y}** "
-        f"diprediksi memiliki arah harga **{hasil}** "
-        f"dengan probabilitas sebesar **{probabilitas:.1%}**."
-    )
+    .interpretasi-card {
+        background: linear-gradient(135deg, #FFFFFF, #F0F6F1);
+        border: 1px solid #DCE9DF;
+        border-left: 5px solid #39865B;
+        border-radius: 14px;
+        padding: 24px 26px;
+        margin-top: 12px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
 
-    st.caption(
-        "Catatan: Probabilitas merupakan tingkat keyakinan "
-        "prediksi model terhadap masing-masing kelas, "
-        "bukan jaminan perubahan harga aktual."
-    )
+    .interpretasi-title {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 17px;
+        font-weight: 800;
+        color: #205C3C;
+        margin-bottom: 12px;
+    }
 
+    .interpretasi-text {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.9;
+        color: #43564A;
+        margin-bottom: 0;
+    }
 
-# ==============================
-# FOOTER
-# ==============================
-st.markdown("""
-<div class="footer">
-    PANGAN JABAR | Sistem Prediksi Arah Harga Pangan
-    <br>
-    Jawa Barat
-</div>
-""", unsafe_allow_html=True)
+    .interpretasi-note {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 12px;
+        color: #7B8B80;
+        line-height: 1.7;
+        margin-top: 14px;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+
+    st.markdown(f"""
+    <div class="interpretasi-card">
+        <div class="interpretasi-title">
+            💡 Ringkasan Analisis Prediksi
+        </div>
+        <p class="interpretasi-text">
+            Berdasarkan hasil klasifikasi model,
+            komoditas <b>{komoditas}</b> pada pasar
+            <b>{pasar}</b> tanggal <b>{t:%d-%m-%Y}</b>
+            diprediksi memiliki arah perubahan harga
+            <b style="color:{warna[hasil]};">{hasil.upper()}</b>
+            dengan probabilitas sebesar
+            <b style="color:{warna[hasil]};">{probabilitas:.1%}</b>.
+        </p>
+        <p class="interpretasi-note">
+            Catatan: Nilai probabilitas menunjukkan tingkat
+            keyakinan model terhadap hasil klasifikasi,
+            bukan jaminan perubahan harga aktual.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
