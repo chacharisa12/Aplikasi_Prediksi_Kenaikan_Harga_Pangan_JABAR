@@ -1,7 +1,8 @@
 streamlit
 pandas
 numpy
-plotly
+altair
+holidays
+joblib
 scikit-learn
 xgboost
-holiday
