@@ -261,10 +261,11 @@ def prediksi_satu_model(bundle, pasar, horizon, fitur):
 # ============================================================
 
 def prediksi_tanggal(bundle, pasar, fitur, jarak_hari):
-    if jarak_hari < 1 or jarak_hari > 90:
-        raise ValueError(
-            "Tanggal prediksi harus berada dalam rentang 1 sampai 90 hari."
-        )
+    if jarak_hari < 1:
+        raise ValueError("Tanggal prediksi harus setelah data terakhir.")
+
+    # Lebih dari 90 hari: pakai model horizon terjauh (perkiraan kasar)
+    jarak_hari = min(jarak_hari, max(HORIZONS))
 
     # Cari dua horizon yang mengapit jarak hari
     horizon_bawah = max(h for h in HORIZONS if h <= jarak_hari)
@@ -430,7 +431,7 @@ tanggal = st.date_input(
     "Tanggal Prediksi",
     value=(tanggal_terakhir + pd.Timedelta(days=30)).date(),
     min_value=(tanggal_terakhir + pd.Timedelta(days=1)).date(),
-    max_value=(tanggal_terakhir + pd.Timedelta(days=90)).date(),
+    max_value=pd.Timestamp("2027-12-31").date(),
     format="DD/MM/YYYY"
 )
 
